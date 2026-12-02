@@ -1,0 +1,161 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    list-style: none;
+}
+body{
+    background: #eef2f7;
+    color: #202938;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #beef67 0%, #202938 100%);
+}
+.card{
+    width: 100%;
+    max-width: 500px;
+    padding: 30px;
+    border: 1px solid gray;
+    background: #dddddd;
+    box-shadow: 3px 3px 4px #444444;
+}
+
+h1{
+    margin: 12px 0 6px;
+    font-size: 30px;
+}
+.subtitle{
+    color: #c4c4c4;
+    margin: 0 0 15px;
+}
+.field{
+    margin-bottom: 25px;
+}
+label{
+    display: block;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+input:not([type="checkbox"]){
+    width: 100%;
+    border: 1px solid #beef67;
+}
+input:focus-visible, button:focus-visible{
+    outline: 2px solid mediumspringgreen;
+}
+.error{
+    display: block;
+    min-height: 15px;
+    margin-top: 5px;
+    color: red;
+    font-size: 12px;
+}
+.password-row{
+    position: relative;
+}
+.password-row input{
+    padding-right: 50px
+}
+.toggle{
+    position: absolute;
+    right: 5px;
+    top: 2px;
+    width: 40px;
+    height: 35px;
+    border: 0;
+    border-radius: 10px;
+    background: #D15EA5;
+
+}
+.strength-track{
+    height: 5px;
+    background: #c08c8c;
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 5px 0 5px;
+}
+#strength-bar{
+    height: 100%;
+    width: 0;
+    transition: width 0.5s;
+}
+#strength-text{
+    color: #d4cce6;
+    font-size: 12px;
+}
+.terms{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.submit{
+    width: 100%;
+    padding: 10px;
+    border: 0;
+    border-radius: 10px;
+    background: #D15EA5;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+
+}
+.submit:hover{
+    background: #543f90;
+}
+#result{
+    color: #d4cce6;
+    font-size: 15px;
+    margin: 15px 0;
+}
+#result-empty{
+    display: none;
+}
+
+
+.app{
+    max-width: 660px;
+    margin: 60px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 10px;
+}
+.form-row{
+    display: flex;
+    gap: 10px;
+}
+input{
+    flex: 1;
+    min-width: 0;
+    padding: 5px 10px;
+    border: 1px solid #beef67;
+}
+button{
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background: #fff;
+    cursor: pointer;
+}
+.task{
+    display: flex;
+    align-items: center;
+    gap: 10px 0;
+    border-bottom: 1px solid #beef67;
+}
+.task-text{
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+.task.done .task-text{
+    text-decoration: line-through;
+    color: #beef67;
+}
+.edit-btn{
+    background: #D15EA5;
+}
+.delete-btn{
+    background: #accede;
+}

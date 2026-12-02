@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Реєстрація</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="card">
+    <h1>Створити акаунт</h1>
+    <p class="subtitle">Приєднайтеся до нас негайно</p>
+    <form id="register-form" novalidate>
+        <div class="field">
+            <label for="username">Ім'я користувача</label>
+            <input type="text" id="username" autocomplete="username" placeholder="Наприклад, Іван">
+            <small id="username-error" class="error"></small>
+        </div>
+        <div class="field">
+            <label for="email">Ел. пошта користувача</label>
+            <input type="text" id="email" autocomplete="email" placeholder="example@ukr.net">
+            <small id="email-error" class="error"></small>
+        </div>
+        <div class="field">
+            <label for="password">Пароль користувача</label>
+            <div class="password-row">
+                <input type="password" id="password" autocomplete="new-password" placeholder="Мінімум 8 символів">
+                <button id="toggle-password" class="toggle" type="button">👀</button>
+            </div>
+            <small id="pass-error" class="error"></small>
+            <div class="strength-track"><div id="strength-bar"></div></div>
+            <small id="strength-text">Надійність пароля</small>
+        </div>
+
+        <div class="field">
+            <label for="confirm-password">Повторіть пароль</label>
+            <input type="password" id="confirm-password" placeholder="Повторіть пароль">
+            <small id="confirm-error" class="error"></small>
+        </div>
+        <div class="field">
+            <label class="terms">
+                <input id="terms" type="checkbox">
+                <span>Погоджуюсь з умовами</span>
+            </label>
+            <small id="field-error" class="error"></small>
+            <button class="submit" type="submit">Зареєструватися</button>
+        </div>
+
+        <div id="result"></div>
+    </form>
+</main>
+<script src="script.js" defer></script>
+</body>
+</html>
