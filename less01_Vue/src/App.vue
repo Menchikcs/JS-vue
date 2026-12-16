@@ -1,119 +1,189 @@
-<!--JavaScript-->
 <script setup>
-import { ref } from 'vue';
-let quantity = ref(1), price = 2499
+import { ref } from 'vue'
 
-function increase() {
-  quantity.value ++
+let movies = [{
+  title: 'Дюна: Частина третя',
+  genre: 'пригоди, фантастика, екшн, драма',
+  price: 180,
+  poster: '/images/Дюна.webp'
+},
+  {
+    title: 'Голодні Ігри',
+    genre: 'фентезі, екшн, фантастика',
+    price: 90,
+    poster: '/images/голодні.webp'
+  },
+  {
+    title: 'Месники: Сходження Доктора Дума',
+    genre: 'фантастика, екшн',
+    price: 250,
+    poster: '/images/Месники.webp'
+  }
+]
+
+let selectedMovie = ref(0);
+let time = ref('14:00')
+let count = ref(1)
+
+function selectMovie(index) {
+  selectedMovie.value = index;
 }
-function decrease() {
-  if (quantity.value > 1) {
-    quantity.value --
+function selectTime(newTime) {
+  time.value = newTime;
+}
+function increase() {
+  if (count.value < 6) {
+    count.value++;
   }
 }
-function reset() {
-  quantity.value = 1
+function decrease() {
+  if (count.value > 1) {
+    count.value--;
+  }
 }
 </script>
 
-<!--HTML-->
 <template>
-<main class="shop">
-  <h1>Vue shop</h1>
-  <article class="product-card">
-    <img src="./assets/1.jpg" class="product-img" alt="Навушники">
-    <h2>Бездротові навушники</h2>
-    <p class="description">Bluetooth 5.3, до 40 годин роботи</p>
-    <p class="price">2499 грн.</p>
-    <div class="quantity">
-      <span>Кількість:</span>
-      <button type="button" @click = 'decrease()'>-</button>
-      <span class="number">{{ quantity }}</span>
-      <button type="button" @click = 'increase()'>+</button>
-    </div>
-    <p class="total">Загальна вартість: {{price * quantity}} грн.</p>
-    <button type="button" class="reset" @click = 'reset()'>Reset</button>
+<main class="cinema">
+  <h1>My CINEMA</h1>
+  <p class="subtitle">Бронювання квитків</p>
+
+  <div class="movie-buttons">
+    <button type="button" v-on:click="selectMovie(0)" >Dune</button>
+    <button type="button" v-on:click="selectMovie(1)">Hunger Games</button>
+    <button type="button" v-on:click="selectMovie(2)">Avengers</button>
+  </div>
+
+  <article class="cinema-card">
+    <img v-bind:src="movies[selectedMovie].poster" class="poster">
+    <section class="details">
+      <h2>{{ movies[selectedMovie].title }}</h2>
+      <p>{{ movies[selectedMovie].genre }}</p>
+      <p class="price">{{ movies[selectedMovie].price }} грн / квиток</p>
+      <h3>Оберіть сеанс</h3>
+      <div class="session">
+        <button type="button" @click="selectTime('14:00')">14:00</button>
+        <button type="button" @click="selectTime('16:00')">16:00</button>
+        <button type="button" @click="selectTime('18:00')">18:00</button>
+        <button type="button" @click="selectTime('20:00')">20:00</button>
+      </div>
+      <p>Обраний час: {{ time }}</p>
+
+      <h3>Кількість квитків</h3>
+      <div class="quantity">
+        <button type="button" @click="decrease">-</button>
+        <span>{{ count }}</span>
+        <button type="button" @click="increase">+</button>
+      </div>
+
+      <p class="total">До сплати: {{ count * movies[selectedMovie].price }}грн.</p>
+      <button type="button" class="reserve">Заброньовано</button>
+      <p class="message" role="status"></p>
+    </section>
   </article>
 </main>
 </template>
 
-<!--CSS-->
 <style scoped>
-*{
-  margin: 0;
-  padding: 0;
+* {
   box-sizing: border-box;
 }
-body{
-  background: #f1f5f9;
-  color: #1e293b;
+body {
+  margin: 0;
+  background: #101522;
+  color: #f4f5fa;
+  font-family: Arial, sans-serif;
 }
-.shop{
-  max-width: 600px;
-  margin: 40px 0;
-  padding: 0 20px;
+.cinema {
+  max-width: 880px;
+  padding: 24px;
+  margin: 30px auto;
 }
-h1{
-  text-align: center;
-  color: #16845b
+h1 {
+  margin: 0;
+  font-size: 36px;
+  color: #fbbf24;
 }
-.product-card{
-  padding: 20px;
-  background: #f1f5f9;
-  border-radius: 10px;
-  box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+.subtitle {
+  color: #aeb8ca;
 }
-h2{
-  font-size: 12px;
-  margin: 20px 0 15px 0;
-}
-.description{
-  color: #64748b;
-}
-.price{
-  font-size: 25px;
-  font-weight: bold;
-}
-.quantity{
+.movie-buttons, .sessions, .quantity {
   display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   align-items: center;
-  gap: 12px
 }
-.quantity span:first-child {
-  margin-right: auto;
+.movie-buttons {
+  margin: 24px 0 16px;
 }
-button{
-  border: none;
-  border-radius: 10px;
-  padding: 10px 15px;
-  background: #16845b;
-  color: #fff;
-  font-size: 16px;
-  cursor: pointer;
+.cinema-card {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  padding: 24px;
+  background: #1c2435;
+  border-radius: 16px;
+  color: #aeb8ca;
 }
-button:hover{
-  background: #0d533a;
-}
-.number{
-  min-width: 25px;
-  text-align: center;
-  font-weight: bold;
-}
-.total{
-  margin: 20px 0;
-  padding: 15px 0;
-  border-top: 2px solid #64748b;
-  font-weight: bold;
-  color: #1e293b;
-}
-.reset{
+.poster {
   width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 12px;
   background: #334155;
 }
-.product-img{
+.details h2 {
+  margin-top: 0;
+}
+.details h3 {
+  font-size: 16px;
+  margin: 22px 0 10px;
+}
+.price, .total {
+  color: #fbbf24;
+  font-weight: bold;
+}
+button {
+  padding: 10px 15px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #303b51;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  background: #485873;
+}
+button[aria-pressed="true"], .reserve {
+  background: #fbbf24;
+  color: #101522;
+  border-color: #fbbf24;
+}
+button[aria-pressed="true"]:hover, .reserve:hover {
+  background: #fcd34d;
+}
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.quantity span {
+  min-width: 32px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+}
+.total {
+  border-top: 1px solid #475569;
+  padding-top: 18px;
+  font-size: 23px;
+}
+.reserve {
   width: 100%;
-  height: 350px;
-  object-fit: contain;
-  border-radius: 15px;
+  font-weight: bold;
+}
+.message {
+  color: #86efac;
+  min-height: 20px;
 }
 </style>
